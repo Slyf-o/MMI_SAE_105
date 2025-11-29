@@ -1,0 +1,266 @@
+/* Introduction site */
+.first_visuel {
+    background: url(../images/index_background.webp);
+    background-size: cover;
+    background-position: center;
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.first_visuel > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(3px);
+    border-radius: 20px;
+    border: solid #f1356d 1px;
+    width: 900px;
+    padding: 24px;
+    margin: auto;
+    color: white;
+}
+
+section>h2 {
+    background-color: #e0e0e0;
+}
+
+/* Présentation des collections saisonière */
+.collection_presentation {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 20px;
+    width: 250px;
+    height: 600px;
+    overflow: hidden;
+    box-shadow: 4px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    margin: auto;
+    margin-top: -5px;
+}
+
+h3 {
+    text-decoration: underline;
+}
+
+.infos {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.infos .btn {
+    display: block;
+    margin: 24px auto;
+}
+
+.btn {
+    margin-top: 24px;
+    padding: 8px 16px;
+    background-color: #f1356d;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #9e103a;
+    text-decoration: underline;
+}
+
+/* Carousel  */
+.carousel-section {
+    background-color: #0086d3;
+    overflow: hidden;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 60% 40%;
+}
+
+.text-content {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8)), url('../images/carousel_img/carousel_background01.webp');
+    background-position: center;
+    background-size: cover;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 10em;
+}
+
+.text-content h2 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.text-content p {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 60px;
+}
+
+.carousel {
+    display: flex;
+    position: relative;
+    left: -8em;
+    gap: 50px;
+    width: 100%;
+    margin: auto;
+}
+
+.carousel-item {
+    min-width: 100%;
+}
+
+.carousel-item:hover {
+    cursor: grab;
+}
+
+.carousel-item.second {
+    transition: transform 0.5s ease;
+}
+
+.carousel-item.second:hover {
+    transform: translateX(-2em);
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-item img {
+    border-radius: 20px;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 33vh;
+    position: absolute;
+    bottom: -110vh;
+    right: 77vh;
+}
+
+.carousel-controls a {
+    text-decoration: none;
+    padding: 10px 20px;
+    margin-top: 50px;
+    background-color: #fff;
+    color: #2e472e;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.carousel-controls button {
+    background-color: #fff;
+    color: #707070;
+    border: none;
+    padding: 10px;
+    margin: 0px 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5em;
+}
+
+.carousel-controls button:hover,
+.carousel-controls a:hover {
+    background-color: #5c5c5ca8;
+    color: #fff;
+}
+
+.carousel-controls span {
+    font-size: 1.5em;
+    color: white;
+}
+
+/* Article vedette */
+.article-wrap {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+    overflow-x: scroll;
+}
+
+.article-wrap article {
+    max-height:fit-content ;
+    width: 300px;
+}
+
+.article-wrap img {
+    height: 300px;
+    width: 250px;
+}
+
+.lien-conteneur-article {
+    position: relative;
+}
+
+.article-hover {
+    position: absolute;
+    top: -45;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none;
+    height: 300px;
+    width: 250px;
+}
+
+.lien-conteneur-article:hover .article-hover {
+    display: flex;
+}
+
+/* Information complémentaire */
+.flex-row {
+    display: flex;
+    justify-content:space-evenly;
+    align-items: flex-start;
+    padding: 50px 0;
+    margin: 0 12px;
+}
+
+.info_column {
+    text-align: center;
+    transition: transform 0.5s ease;
+}
+
+.info_column i {
+    font-size: 50px;
+}
+
+.info_column:hover {
+    transform: translateY(-10px);
+}
+
+.maj {
+    font-size: x-large;
+    text-transform: uppercase;
+}
+
+.orange, .bi-key, .bi-truck, .bi-telephone {
+    color: #e99700;
+}

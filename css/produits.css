@@ -1,0 +1,30 @@
+.card-wrapper {
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 24px;
+}
+
+.card-wrapper2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5vh;
+}
+
+.card-wrapper3 {
+    display: flex;
+    flex-direction: column;
+}
+
+.global-section {
+    display: grid;
+    grid-template-columns: 70% 30%;
+}
+
+h2 {
+    background-color: #dbdbdb;
+    margin: 0 !important;
+    border-top: solid 1px black;
+}

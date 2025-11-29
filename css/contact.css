@@ -1,0 +1,101 @@
+.contact-info {
+    display: flex;
+    grid-template-columns: 50% 50%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url(../images/form_background.jpg);
+    background-size: cover;
+    background-position: center;
+    padding: 24px;
+    height: 80vh;
+}
+
+aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+    border-radius: 20px;
+    border: solid #f1356d 1px;
+    width: fit-content;
+    padding: 24px;
+    margin: auto;
+    height: 370px;
+}
+
+h2 {
+    font-size: 28px;
+    color: white;
+    margin-bottom: 34px;
+}
+
+.location {
+    display: flex;
+    flex-direction: column;
+}
+
+.bi-building-fill,
+.bi-telephone-fill {
+    font-size: 24px;
+    color: white;
+    margin: 8px 0px;
+}
+
+.social-media {
+    text-align: center;
+}
+
+.social-links a {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+/* Animation de shake au survol */
+.social-links a:hover {
+    animation: shake 0.5s ease-in-out;
+}
+
+.contact-form {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+    border-radius: 20px;
+    border: solid #f1356d 1px;
+    width: fit-content;
+    padding: 24px;
+    margin: auto;
+    text-align: center;
+    height: 370px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin: 12px 0px;
+    width: 500px;
+}
+
+input, textarea {
+    padding: 8px 4px;
+}
+
+button {
+    padding: 8px 16px;
+    background-color: #f1356d;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #9e103a;
+    text-decoration: underline;
+}
+
+/* Définition de l'animation */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-2.5px); }
+    50% { transform: translateX(2.5px); }
+    75% { transform: translateX(-2.5px); }
+    100% { transform: translateX(0); }
+}

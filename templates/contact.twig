@@ -1,0 +1,65 @@
+{% extends "base.twig" %}
+
+{% block head %}
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>
+			{{titre}}
+		</title>
+		<link rel="stylesheet" href="./css/reset.css">
+		<link rel="stylesheet" href="./css/style.css">
+		<link rel="stylesheet" href="./css/contact.css">
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Agbalumo&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+	</head>
+{% endblock head %}
+
+{% block language %}
+	<a href="contact.php"><img src="./images/icons/France-Flag.256.png" alt="France langue selecteur"></a>
+	<a href="contact-en.php"><img src="./images/icons/United-Kingdom-flag.256.png" alt="Anglais langue selecteur"></a>
+{% endblock %}
+
+{% block main %}
+	<!-- Main -->
+	<!-- Information supplémantaire -->
+		<section class="contact-info"> <aside>
+			<div class="location">
+				<h2>{{ traduction.contact.main.info_contact.localisation.title }}</h2>
+				<i class="bi bi-building-fill">{{ traduction.contact.main.info_contact.localisation.text.adresse }}</i>
+				<i class="bi bi-telephone-fill">{{ traduction.contact.main.info_contact.localisation.text.telephone }}</i>
+			</div>
+			<div class="social-media">
+				<h2>{{ traduction.contact.main.info_contact.title_reseaux}}</h2>
+				<div class="social-links">
+					{% for social in traduction.index.footer.extra.social_links %}
+						<a href="{{ social.href }}" target="_blank">
+							<i class="{{ social.icon }}"></i>
+						</a>
+					{% endfor %}
+				</div>
+			</div>
+		</aside>
+		<!-- Formulaire -->
+		<div class="contact-form">
+			<h2>{{ traduction.contact.main.form.title}}</h2>
+			<form method="post" action="../../php/send_mail.php">
+				<div class="form-group">
+					<label for="nom"></label>
+					<input type="text" placeholder="{{ traduction.contact.main.form.name }}" id="nom" name="nom" required>
+				</div>
+				<div class="form-group">
+					<label for="email"></label>
+					<input type="email" placeholder="{{ traduction.contact.main.form.mail }}" id="email" name="email" autocomplete="email" required>
+				</div>
+				<div class="form-group">
+					<label for="message"></label>
+					<textarea name="message" placeholder="{{ traduction.contact.main.form.message }}" id="message" rows="5" required></textarea>
+				</div>
+				<button type="submit">{{ traduction.contact.main.form.button }}</button>
+			</form>
+		</div>
+	</section>
+{% endblock main %}

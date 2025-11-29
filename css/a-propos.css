@@ -1,0 +1,31 @@
+.presentation {
+    padding: 32px 64px;
+    background-color: #d8d8d8;
+    border-radius: 24px;
+    width: 900px;
+    height: fit-content;
+    margin: auto;
+    margin-top: 32px;
+    box-shadow: 4px 0px 4px 0px rgba(0, 0, 0, 0.25)
+}
+
+.cgu-section {
+    margin: auto;
+}
+
+.cgu-section {
+    padding: 32px 64px;
+    background-color: #d8d8d8;
+    border-radius: 24px;
+    width: 900px;
+    height: fit-content;
+    margin: auto;
+    margin-bottom: 32px;
+    box-shadow: 4px 0px 4px 0px rgba(0, 0, 0, 0.25)
+}
+
+
+.bold {
+    font-weight: bold;
+    text-decoration: underline;
+}

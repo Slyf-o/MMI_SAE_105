@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+	{# Change la langue en fonction du prefixe #}
+	{% set traduction = attribute(_context, 'traduction_' ~ lang) %}
+
+
+	{% block head %}
+		<head>
+			<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+			<title>
+				{{titre}}
+			</title>
+			<link rel="stylesheet" href="./css/reset.css">
+			<link rel="stylesheet" href="./css/style.css">
+			<link rel="stylesheet" href="./css/index.css">
+			<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+			<link rel="preconnect" href="https://fonts.googleapis.com">
+			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+			<link href="https://fonts.googleapis.com/css2?family=Agbalumo&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+		</head>
+	{% endblock head %}
+
+	<body>
+		{# <!-- Header --> #}
+		<header>
+			<div class="header-wrapper">
+				<div class="logo-main_nav-wrapper">
+					<div>
+						<a href="index.php">
+							<img class="img_logo" src="./images/logo_hiems-accipiter.png" alt="hiems-accipiter_logo">
+						</a>
+						<h1>{{ traduction.index.header.h1_title }}</h1>
+					</div>
+					<nav class="main-nav">
+						<ul>
+							{% for éléments in traduction.index.header.main_nav %}
+								<li>
+									<a href="{{ éléments.href }}">{{ éléments.title }}</a>
+								</li>
+							{% endfor %}
+						</ul>
+					</nav>
+				</div>
+				<nav class="sub-nav">
+					<div class="select-lang">
+						{# Permet de rester sur la bonne page quand on change de langue #}
+						{% block language %}
+							<a href="index.php"><img src="./images/icons/France-Flag.256.png" alt="France langue selecteur"></a>
+							<a href="index-en.php"><img src="./images/icons/United-Kingdom-flag.256.png" alt="Anglais langue selecteur"></a>
+						{% endblock %}
+						<a href="#">
+							<i class="bi bi-person-fill"></i>
+						</a>
+						<a href="#">
+							<i class="bi bi-basket"></i>
+						</a>
+					</div>
+				</nav>
+			</div>
+			{# Sous catégories #}
+			<nav>
+				<ul class="categories">
+					{% for éléments in traduction.index.header.categories %}
+						<li>
+							<a href="{{ éléments.href }}">{{ éléments.title }}</a>
+						</li>
+					{% endfor %}
+				</ul>
+			</nav>
+		</header>
+
+		{# <!-- Main --> #}
+		<main>
+			{% block main %}
+				{# Introduction du site #}
+				<section class="first_visuel">
+					<div>
+						<h2>{{ traduction.index.main.a_propos_section.title }}</h2>
+						<p>{{ traduction.index.main.a_propos_section.text }}</p>
+						<a href="./a-propos.php" class="btn">{{boutton_info}}</a>
+					</div>
+				</section>
+				{# Collection saisonnière #}
+				<section>
+					<h2>{{ traduction.index.main.collections_saisonnieres.title }}</h2>
+					<div class="collection_presentation">
+						{% set saison = 1 %}
+						{# <!-- Création d'une incrémentation pour les images de la collection n+1 --> #}
+						{% for éléments in collections | slice (0,4)%}
+							<article class="card">
+								<div>
+									<img src="./images/acceuil_img/saison0{{ saison }}.webp" alt="{{éléments.titre}}" draggable="false">
+								</div>
+								<div class="infos">
+									<h3>{{éléments.titre}}</h3>
+									<p>{{éléments.desc}}</p>
+									<a class="btn" href="{{éléments.lien}}">{{boutton_info}}</a>
+								</div>
+							</article>
+							{% set saison = saison + 1 %}
+						{% endfor %}
+					</div>
+				</section>
+				{# Carousel collection (seulement le visuel) #}
+				<section class="carousel-section">
+					<div class="container">
+						<div class="text-content">
+							<h2>{{ traduction.index.main.carousel_section.title }}</h2>
+							<p>{{ traduction.index.main.carousel_section.text }}</p>
+						</div>
+						<div class="carousel">
+							<div class="carousel-item active">
+								<img src="./images/carousel_img/carousel01.webp" alt="Collection : Journée ensolleilé">
+							</div>
+							<div class="carousel-item second">
+								<img src="./images/carousel_img/carousel02.webp" alt="Collection : Lidl">
+							</div>
+						</div>
+						<div class="carousel-controls">
+							<div>
+								<a href="collections.php#collection05">{{ traduction.index.main.carousel_section.btn_text }}</a>
+							</div>
+							<div>
+								<button id="previous">&#8592;</button>
+								<button id="next">&#8594;</button>
+								<span>01 - 04</span>
+							</div>
+						</div>
+					</div>
+				</section>
+				{# Article vedette #}
+				<section>
+					<h2>{{ traduction.index.main.vedette_section.title }}</h2>
+					<div class="article-wrap">
+						{% for éléments in articles | slice(0,10) %}
+							{# Slice permet de prendre seulement les premières sorties indiquées #}
+							<article>
+								<a href="vetements.php#{{ éléments.id }}" class="lien-conteneur-article">
+									<img src="./images/vetements_img/{{ éléments.img }}.webp" alt="{{ éléments.nom }}" draggable="false">
+									<div class="article-hover">{{ traduction.index.main.vedette_section.btn }}</div>
+								</a>
+								<div>
+									<h3>{{éléments.nom}}</h3>
+									<p>{{ traduction.index.main.vedette_section.price }}
+										:
+										{{éléments.prix}}€</p>
+									<p>{{ traduction.index.main.vedette_section.stock }}
+										:
+										{{éléments.stock}}</p>
+								</div>
+							</article>
+						{% endfor %}
+					</div>
+				</section>
+				{# Information complémentaire #}
+				<div class="flex-row">
+					<div class="info_column">
+						<i class="bi bi-key"></i>
+						<p>
+							<span class="maj">{{ traduction.index.main.info_section.paiement }}</span>
+						</p>
+					</div>
+					<div class="info_column">
+						<i class="bi bi-truck"></i>
+						<p>
+							<span class="maj">{{ traduction.index.main.info_section.livraison.title }}</span>
+						</p>
+						<p>
+							<span class="maj orange">{{ traduction.index.main.info_section.livraison.details }}</span>
+						</p>
+					</div>
+					<div class="info_column">
+						<i class="bi bi-telephone"></i>
+						<p>
+							<span class="maj">{{ traduction.index.main.info_section.aide.title }}</span>
+						</p>
+						<p>
+							<span class="maj orange">{{ traduction.index.main.info_section.aide.numero }}</span>
+						</p>
+					</div>
+				</div>
+			{% endblock main %}
+		</main>
+		{# <!-- Footer --> #}
+		<footer>
+			<div
+				class="footer-row">
+				<!-- Boucle pour générer dynamiquement les sections -->
+				{% for section in traduction.index.footer.sections %}
+					<div class="footer-column">
+						<h4>{{ section.title }}</h4>
+						<ul>
+							{% for item in section.list %}
+								<li>
+									<a href="{{ item.href }}">{{ item.name }}</a>
+								</li>
+							{% endfor %}
+						</ul>
+					</div>
+				{% endfor %}
+				<!-- Section réseaux sociaux et image -->
+				<div class="footer-column">
+					<div class="social-links">
+						{% for social in traduction.index.footer.extra.social_links %}
+							<a href="{{ social.href }}" target="_blank">
+								<i class="{{ social.icon }}"></i>
+							</a>
+						{% endfor %}
+					</div>
+					<div>
+						<img src="{{ traduction.index.footer.extra.image.src }}" alt="{{ traduction.index.footer.extra.image.alt }}">
+					</div>
+				</div>
+			</div>
+			<div class="footer-last-div">
+				<a href="index.php">
+					<img src="./images/logo_hiems-accipiter.png" alt="hiems-accipiter_logo">
+				</a>
+				<p>&copy;{{ traduction.index.footer.down_page.title }}</p>
+				<p>
+					<a href="">{{ traduction.index.footer.down_page.legal_mention }}</a>
+				</p>
+			</div>
+		</footer>
+	</body>
+
+</html>

@@ -1,0 +1,266 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 150px;
+}
+
+body {
+    width: 1200px;
+    margin: auto;
+    background-color: white;
+    box-shadow: 4px 0px 4px 0px rgba(0, 0, 0, 0.25), -4px 0px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+section:not(:first-of-type) {
+    margin-top: 64px;
+}
+
+/* header */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: white;
+}
+
+.header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 12px;
+    border-left: solid 1px black;
+    border-right: solid 1px black;
+}
+
+.logo-main_nav-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.img_logo {
+    height: 80px;
+    width: 80px;
+}
+
+h1 {
+    display: none;
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 24px;
+}
+
+.main-nav a {
+    color: black;
+    font-size: 18px;
+}
+
+.main-nav ul a:hover {
+    text-decoration: underline;
+    color: #425e00;
+}
+
+/* sub nav */
+.sub-nav {
+    display: flex;
+    align-items: center;
+}
+
+.select-lang {
+    display: flex;
+    align-items: center;
+    width: 200px;
+    gap: 24px;
+}
+
+.select-lang img {
+    width: 150%;
+}
+
+.categories {
+    display: flex;
+    justify-content: space-evenly;
+    border: solid 1px black;
+    padding: 12px;
+}
+
+.categories a {
+    color: black;
+}
+
+p,
+li {
+    font-family: 'Inter', 'sans-serif';
+}
+
+ul li {
+    margin: 0 0 4px 18px;
+    font-size: 18px;
+}
+
+li {
+    margin-bottom: 12px;
+}
+
+.categories a:hover {
+    text-decoration: underline;
+}
+
+/* Gestion ancre caatégorie */
+.ancre-nav {
+    display: flex;
+    flex-direction: column;
+    border-top: solid 1px black;
+    border-bottom: solid 1px black;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ancre-nav ul {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 12px 0;
+}
+
+.ancre-nav a {
+    color: #425e00;
+}
+
+.ancre-nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* Main page */
+h2 {
+    font-size: 24px;
+    padding: 12px;
+    margin-bottom: 24px;
+    font-family: 'IBM Plex Mono', 'sans-serif';
+}
+
+h3 {
+    font-family: 'Agbalumo', 'sans-serif';
+}
+
+#langue-select:hover {
+    cursor: pointer;
+}
+
+.bi-person-fill {
+    color: black;
+    font-size: 40px;
+}
+
+.bi-basket {
+    color: #7DAF08;
+    font-size: 36px;
+    transition: transform 0.5s ease;
+}
+
+.bi-basket:hover {
+    display: block;
+    color: #425e00;
+    transform: rotate(-10deg);
+    /* Rotation visible */
+    transform-origin: center;
+    /* Point de pivot défini */
+    transition: transform 0.5s, color 0.5s;
+}
+
+main {
+    background-color: white;
+}
+
+/* Footer */
+footer {
+    background-color: black;
+    color: white;
+}
+
+.footer-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 24px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.footer-column img {
+    width: 120px;
+    height: 170px;
+    padding-top: 24px;
+}
+
+div.footer-row > div:nth-child(4) {
+    text-align: center;
+}
+
+h4 {
+    font-size: 24px;
+    text-align: center;
+    margin: 24px 0;
+}
+
+footer a {
+    color: white;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer li {
+    margin-bottom: 18px;
+}
+
+.social-links {
+    display: flex;
+    gap: 24px;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.bi-facebook {
+    font-size: 2rem;
+    color: #1877F2;
+}
+
+.bi-instagram {
+    font-size: 2rem;
+    background: linear-gradient(45deg,
+            #fcb045,
+            #fd1d1d,
+            #833ab4);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bi-twitter-x {
+    font-size: 2rem;
+    color: white;
+}
+
+.bi-linkedin {
+    font-size: 2rem;
+    color: #0e76a8;
+}
+
+.footer-last-div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #313131;
+    padding: 12px 8px;
+}
+
+.footer-last-div img {
+    height: 40px;
+    width: 40px;
+}

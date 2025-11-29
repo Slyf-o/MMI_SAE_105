@@ -1,0 +1,333 @@
+{% extends "base.twig" %}
+
+{% block head %}
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>
+			{{titre}}
+		</title>
+		<link rel="stylesheet" href="./css/reset.css">
+		<link rel="stylesheet" href="./css/style.css">
+		<link rel="stylesheet" href="./css/card2.css">
+		<link rel="stylesheet" href="./css/produits.css">
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Agbalumo&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+	</head>
+{% endblock head %}
+
+{% block language %}
+	<a href="vetements.php"><img src="./images/icons/France-Flag.256.png" alt="France langue selecteur"></a>
+	<a href="vetements-en.php"><img src="./images/icons/United-Kingdom-flag.256.png" alt="Anglais langue selecteur"></a>
+{% endblock %}
+
+{% block main %}
+	{# Main #}
+	<section>
+		{# Catégorie produits pour les chaussures #}
+			<h2>{{traduction.vetements.main.title_shoes}}</h2>
+		{% block ancre %}
+			<div class="ancre-nav">
+				<ul>
+					{% set i = 1 %}
+					{% for _ in 1..5 %}
+						<li>
+							{% if lang == 'fr' %}
+								<a href="#chaussures_article0{{ i }}">Chaussure{{ i }}</a>
+							{% else %}
+								<a href="#chaussures_article0{{ i }}">Shoes{{ i }}</a>
+							{% endif %}
+						</li>
+						{% set i = i + 1 %}
+					{% endfor %}
+				</ul>
+			</div>
+		{% endblock ancre %}
+		<div class="card-wrapper">
+			{% for éléments in chaussures %}
+				<article class="card2" id="{{ éléments.id }}">
+					{% if random(1, 2) == 1 %}
+						{# Catégorie Affiche le favoris ou non aléatoirement #}
+						<i class="bi bi-heart"></i>
+					{% else %}
+						<i class="bi bi-heart-fill"></i>
+					{% endif %}
+					{# Image de l'article #}
+					<div class="card-content">
+						<div class="first-column">
+							<img src="./images/vetements_img/{{ éléments.img }}.webp" alt="{{ éléments.nom }}">
+							<h3>{{éléments.desc}}</h3>
+							<div class="price_container">
+								{# Prix de l'article #}
+								<div>
+									<p>
+										<span class="bold">{{éléments.prix}}€</span>
+									</p>
+									<p>Avis (<span class="bold">{{random(1000,2000)}}</span>)</p>
+									{# Choisis des nombres aléatoires entre 1000 et 2000 #}
+								</div>
+								<div>
+									{% set valeur = random(30,80) %}
+									{# Choisis une valeur aléatoire entre 30 et 80, et change la classe(couleur) en fonction #}
+									{% if valeur >= 50 %}
+										<span class="bold reco green">{{ valeur }}%</span>
+									{% else %}
+										<span class="bold reco red">{{ valeur }}%</span>
+									{% endif %}
+								</div>
+							</div>
+							{# Nombre d'étoiles #}
+							<div class="stars_container">
+								{% set i = random(1, 5) %}
+								{# Génère un nombre d'étoiles aléatoire #}
+								{% for j in 1..5 %}
+									{% if j <= i %}
+										<i class="bi bi-star-fill"></i>
+									{% else %}
+										<i class="bi bi-star"></i>
+									{% endif %}
+								{% endfor %}
+							</div>
+						</div>
+						<div class="second-column">
+							{# Affiche la description du produit #}
+							<h3>{{éléments.nom}}</h3>
+							{# Spécification du produit #}
+							<ul>
+								{% for clé, valeur in éléments.specification %}
+									{# Boucle qui sort toutes les données "listes" de mon tableau avec la clé/valeur#}
+									<li>{{ clé }}:
+										{{ valeur }}</li>
+								{% endfor %}
+							</ul>
+							{# Taille de chaussure #}
+							<div class="size_container">
+								{% for valeur in éléments.taille %}
+									<button>{{ valeur }}</button>
+								{% endfor %}
+							</div>
+							{# Elément disponible en stock #}
+							{% set stock = éléments.stock %}
+							{% if stock <= 10 %}
+								<p>{{traduction.vetements.main.only}}
+									<span class="bold red">{{ stock }}</span>
+									{{traduction.vetements.main.article}}</p>
+							{% else %}
+								<p>{{traduction.vetements.main.stock}}</p>
+							{% endif %}
+							{# Bouton d'achat #}
+							<div class="button_container">
+								<button class="buy">{{traduction.vetements.main.acheter}}</button>
+								<button class="basket">
+									<i class="bi bi-cart3"></i>
+								</button>
+							</div>
+						</div>
+					</div>
+				</article>
+			{% endfor %}
+		</div>
+	</section>
+
+	<section>
+		{# Catégorie produits pour les chaussures #}
+			<h2>{{traduction.vetements.main.title_jackets}}</h2>
+		<div class="ancre-nav">
+			<ul>
+				{% set i = 1 %}
+				{% for _ in 1..5 %}
+					<li>
+						<a href="#manteaux_article0{{ i }}">Manteaux {{ i }}</a>
+					</li>
+					{% set i = i + 1 %}
+				{% endfor %}
+			</ul>
+		</div>
+		<div class="card-wrapper">
+			{% for éléments in manteaux %}
+				<article class="card2" id="{{ éléments.id }}">
+					{% if random(1, 2) == 1 %}
+						{# Catégorie Affiche le favoris ou non aléatoirement #}
+						<i class="bi bi-heart"></i>
+					{% else %}
+						<i class="bi bi-heart-fill"></i>
+					{% endif %}
+					{# Image de l'article #}
+					<div class="card-content">
+						<div class="first-column">
+							<img src="./images/vetements_img/{{ éléments.img }}.webp" alt="{{ éléments.nom }}">
+							<h3>{{éléments.desc}}</h3>
+							<div class="price_container">
+								{# Prix de l'article #}
+								<div>
+									<p>
+										<span class="bold">{{éléments.prix}}€</span>
+									</p>
+									<p>Avis (<span class="bold">{{random(1000,2000)}}</span>)</p>
+									{# Choisis des nombres aléatoires entre 1000 et 2000 #}
+								</div>
+								<div>
+									{% set valeur = random(30,80) %}
+									{# Choisis une valeur aléatoire entre 30 et 80, et change la classe(couleur) en fonction #}
+									{% if valeur >= 50 %}
+										<span class="bold reco green">{{ valeur }}%</span>
+									{% else %}
+										<span class="bold reco red">{{ valeur }}%</span>
+									{% endif %}
+								</div>
+							</div>
+							{# Nombre d'étoiles #}
+							<div class="stars_container">
+								{% set i = random(1, 5) %}
+								{# Génère un nombre d'étoiles aléatoire #}
+								{% for j in 1..5 %}
+									{% if j <= i %}
+										<i class="bi bi-star-fill"></i>
+									{% else %}
+										<i class="bi bi-star"></i>
+									{% endif %}
+								{% endfor %}
+							</div>
+						</div>
+						<div class="second-column">
+							{# Affiche la description du produit #}
+							<h3>{{éléments.nom}}</h3>
+							{# Spécification du produit #}
+							<ul>
+								{% for clé, valeur in éléments.specification %}
+									{# Boucle qui sort toutes les données "listes" de mon tableau avec la clé/valeur#}
+									<li>{{ clé }}:
+										{{ valeur }}</li>
+								{% endfor %}
+							</ul>
+							{# Taille de chaussure #}
+							<div class="size_container">
+								{% for valeur in éléments.taille %}
+									<button>{{ valeur }}</button>
+								{% endfor %}
+							</div>
+							{# Elément disponible en stock #}
+							{% set stock = éléments.stock %}
+							{% if stock <= 10 %}
+								<p>{{traduction.vetements.main.only}}
+									<span class="bold red">{{ stock }}</span>
+									{{traduction.vetements.main.article}}</p>
+							{% else %}
+								<p>{{traduction.vetements.main.stock}}</p>
+							{% endif %}
+							{# Bouton d'achat #}
+							<div class="button_container">
+								<button class="buy">{{traduction.vetements.main.acheter}}</button>
+								<button class="basket">
+									<i class="bi bi-cart3"></i>
+								</button>
+							</div>
+						</div>
+					</div>
+				</article>
+			{% endfor %}
+		</div>
+	</section>
+
+	<section>
+		{# Catégorie produits pour les chaussures #}
+			<h2>{{traduction.vetements.main.title_hats}}</h2>
+		<div class="ancre-nav">
+			<ul>
+				{% set i = 1 %}
+				{% for _ in 1..5 %}
+					<li>
+						<a href="#couvre_chefs_article0{{ i }}">Couvre chefs {{ i }}</a>
+					</li>
+					{% set i = i + 1 %}
+				{% endfor %}
+			</ul>
+		</div>
+		<div class="card-wrapper">
+			{% for éléments in casquettes %}
+				<article class="card2" id="{{ éléments.id }}">
+					{% if random(1, 2) == 1 %}
+						{# Catégorie Affiche le favoris ou non aléatoirement #}
+						<i class="bi bi-heart"></i>
+					{% else %}
+						<i class="bi bi-heart-fill"></i>
+					{% endif %}
+					{# Image de l'article #}
+					<div class="card-content">
+						<div class="first-column">
+							<img src="./images/vetements_img/{{ éléments.img }}.webp" alt="{{ éléments.nom }}">
+							<h3>{{éléments.desc}}</h3>
+							<div class="price_container">
+								{# Prix de l'article #}
+								<div>
+									<p>
+										<span class="bold">{{éléments.prix}}€</span>
+									</p>
+									<p>Avis (<span class="bold">{{random(1000,2000)}}</span>)</p>
+									{# Choisis des nombres aléatoires entre 1000 et 2000 #}
+								</div>
+								<div>
+									{% set valeur = random(30,80) %}
+									{# Choisis une valeur aléatoire entre 30 et 80, et change la classe(couleur) en fonction #}
+									{% if valeur >= 50 %}
+										<span class="bold reco green">{{ valeur }}%</span>
+									{% else %}
+										<span class="bold reco red">{{ valeur }}%</span>
+									{% endif %}
+								</div>
+							</div>
+							{# Nombre d'étoiles #}
+							<div class="stars_container">
+								{% set i = random(1, 5) %}
+								{# Génère un nombre d'étoiles aléatoire #}
+								{% for j in 1..5 %}
+									{% if j <= i %}
+										<i class="bi bi-star-fill"></i>
+									{% else %}
+										<i class="bi bi-star"></i>
+									{% endif %}
+								{% endfor %}
+							</div>
+						</div>
+						<div class="second-column">
+							{# Affiche la description du produit #}
+							<h3>{{éléments.nom}}</h3>
+							{# Spécification du produit #}
+							<ul>
+								{% for clé, valeur in éléments.specification %}
+									{# Boucle qui sort toutes les données "listes" de mon tableau avec la clé/valeur#}
+									<li>{{ clé }}:
+										{{ valeur }}</li>
+								{% endfor %}
+							</ul>
+							{# Taille de chaussure #}
+							<div class="size_container">
+								{% for valeur in éléments.taille %}
+									<button>{{ valeur }}</button>
+								{% endfor %}
+							</div>
+							{# Elément disponible en stock #}
+							{% set stock = éléments.stock %}
+							{% if stock <= 10 %}
+								<p>{{traduction.vetements.main.only}}
+									<span class="bold red">{{ stock }}</span>
+									{{traduction.vetements.main.article}}</p>
+							{% else %}
+								<p>{{traduction.vetements.main.stock}}</p>
+							{% endif %}
+							{# Bouton d'achat #}
+							<div class="button_container">
+								<button class="buy">{{traduction.vetements.main.acheter}}</button>
+								<button class="basket">
+									<i class="bi bi-cart3"></i>
+								</button>
+							</div>
+						</div>
+					</div>
+				</article>
+			{% endfor %}
+		</div>
+	</section>
+{% endblock main %}
